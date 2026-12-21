@@ -1,0 +1,13 @@
+pages:
+  stage: deploy
+  image: alpine:3.22
+  script:
+    - mkdir -p public
+    - cp index.html styles.css slides.js app.js public/
+    - cp -R assets public/
+  artifacts:
+    paths:
+      - public
+  pages: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

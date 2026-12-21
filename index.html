@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Практическая лекция Renue по Git для стажёров QA.">
+  <meta name="theme-color" content="#152e64">
+  <title>Git для стажёров · РЕНЬЮ</title>
+  <link rel="icon" href="assets/graph.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="slides.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#lecture">К лекции</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a href="#top" class="brand"><img src="assets/renue-light.png" alt="РЕНЬЮ" width="124" height="29"></a>
+      <nav aria-label="Разделы курса">
+        <a href="#lecture">Лекция</a><a href="#practice">Практика</a><a href="#quiz">Тест</a><a href="#homework">Задание</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow"><span></span> Практическая лекция для стажёров QA</p>
+          <h1>Git</h1>
+          <p class="hero-subtitle">Система контроля версий</p>
+          <p>Разберите, как хранится история проекта, сделайте первый коммит и подготовьте merge request в учебном GitLab.</p>
+          <a class="button primary" href="#lecture">Открыть лекцию <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><img src="assets/renue-grid.png" alt=""></div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <nav aria-label="Быстрый переход" class="shortcuts">
+        <a href="#lecture"><img src="assets/doc.png" alt="" width="42" height="42"><span><strong>Лекция</strong><small>21 слайд</small></span><i aria-hidden="true">→</i></a>
+        <a href="#practice"><img src="assets/gear-code.png" alt="" width="42" height="42"><span><strong>Практика</strong><small>Тренажёр команд Git</small></span><i aria-hidden="true">→</i></a>
+        <a href="#quiz"><img src="assets/check-list.png" alt="" width="42" height="42"><span><strong>Мини-тест</strong><small>4 вопроса</small></span><i aria-hidden="true">→</i></a>
+      </nav>
+
+      <section id="lecture" aria-labelledby="lecture-title">
+        <h2 id="lecture-title">Лекция</h2>
+        <div class="lecture-layout">
+          <aside class="chapters" aria-label="Оглавление">
+            <h3>Оглавление</h3>
+            <ol>
+              <li><a href="#slide-1">Git и репозитории</a></li>
+              <li><a href="#slide-6">Инструменты и IntelliJ IDEA</a></li>
+              <li><a href="#slide-10">Первый коммит</a></li>
+              <li><a href="#slide-13">Ветки и слияние</a></li>
+              <li><a href="#slide-20">Вопросы и задание</a></li>
+            </ol>
+          </aside>
+
+          <div class="viewer" id="viewer" role="region" aria-label="Слайды лекции" tabindex="0">
+            <div class="viewer-toolbar">
+              <div class="slide-controls" role="group" aria-label="Листание слайдов">
+                <button class="icon-button" id="previous" type="button" aria-label="Предыдущий слайд">←</button>
+                <span class="sr-only" id="slide-status" role="status"></span>
+                <select id="slide-select" aria-label="Номер слайда"></select>
+                <span class="slide-total" aria-hidden="true">/ 21</span>
+                <button class="icon-button" id="next" type="button" aria-label="Следующий слайд">→</button>
+              </div>
+              <div class="viewer-modes" role="group" aria-label="Режим просмотра">
+                <button type="button" id="reading" class="quiet" aria-pressed="false">Читать всё</button>
+                <button type="button" id="fullscreen" class="quiet">На весь экран</button>
+              </div>
+            </div>
+            <progress id="slide-progress" max="21" value="1" aria-label="Прогресс по слайдам"></progress>
+            <div id="slide-content"></div>
+            <noscript><p class="no-script">Для просмотра лекции и тренажёра включите JavaScript.</p></noscript>
+          </div>
+        </div>
+      </section>
+
+      <section id="practice" aria-labelledby="practice-title">
+        <h2 id="practice-title">Практика</h2>
+        <p class="section-intro">Сделайте два коммита с <code>main.txt</code> в учебном терминале.</p>
+        <div class="lab">
+          <div class="lab-guide">
+            <h3>Учебная папка <code>example-project</code></h3>
+            <ol id="lab-steps">
+              <li>Инициализируйте репозиторий с веткой <code>main</code>.</li>
+              <li>Добавьте <code>main.txt</code> в индекс и сделайте первый коммит.</li>
+              <li>Измените <code>main.txt</code>, добавьте новую версию в индекс и сделайте второй коммит.</li>
+              <li>Посмотрите краткую историю коммитов.</li>
+            </ol>
+            <div class="lab-actions">
+              <button type="button" id="edit-file" class="button outline">Изменить main.txt</button>
+              <button type="button" id="reset-lab" class="quiet">Сбросить</button>
+            </div>
+            <p id="lab-status" role="status"></p>
+          </div>
+          <div class="terminal">
+            <div class="terminal-head"><span aria-hidden="true">$_</span> example-project</div>
+            <pre id="terminal-output" role="log" aria-label="Вывод симулятора" tabindex="0">В папке есть main.txt. Репозиторий ещё не создан.</pre>
+            <form id="terminal-form">
+              <label for="command" aria-hidden="true">$</label>
+              <input id="command" aria-label="Команда Git" placeholder="git status" spellcheck="false" autocapitalize="off" autocomplete="off" required>
+              <button type="submit">Выполнить</button>
+            </form>
+            <div id="command-choices" class="command-choices" aria-label="Подставить команду"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz" aria-labelledby="quiz-title">
+        <h2 id="quiz-title">Мини-тест</h2>
+        <p class="section-intro">Четыре вопроса из презентации. После проверки появится пояснение к каждому ответу.</p>
+        <form id="quiz-form" class="quiz">
+          <div id="quiz-questions"></div>
+          <div class="quiz-actions">
+            <button type="submit" class="button primary">Проверить ответы</button>
+            <output id="quiz-result" aria-live="polite"></output>
+          </div>
+        </form>
+      </section>
+
+      <section id="homework" class="homework" aria-labelledby="homework-title">
+        <div class="homework-inner">
+          <h2 id="homework-title">Домашнее задание</h2>
+          <p class="section-intro">Создайте merge request в учебном проекте GitLab.</p>
+          <ol id="homework-steps"></ol>
+          <div class="homework-links">
+            <a class="button primary" href="https://gitlab.renue.ru/zhoomart.oskonbaev/internship-qa7.git">Учебный репозиторий →</a>
+            <a class="text-link" href="https://learngitbranching.js.org/">Learn Git Branching →</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <img src="assets/renue-light.png" alt="РЕНЬЮ" width="105" height="24">
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="image-dialog" aria-label="Снимок экрана">
+    <form method="dialog"><button class="button outline">Закрыть</button></form>
+    <img id="image-dialog-content" alt="">
+  </dialog>
+</body>
+</html>
